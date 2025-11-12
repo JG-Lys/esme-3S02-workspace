@@ -18,6 +18,13 @@ S = "${WORKDIR}/esme-gpio-toggle"
 
 inherit pkgconfig
 DEPENDS = "libgpiod (< 2.0)"
+inherit pkgconfig update-rc.d
+
+# --- Gestion du service init ---
+INITSCRIPT_PACKAGES = "${PN}"
+INITSCRIPT_NAME = "esme-gpio26-toggle"
+INITSCRIPT_PARAMS = "defaults 99"
+
 
 # NOTE: this is a Makefile-only piece of software, so we cannot generate much of the
 # recipe automatically - you will need to examine the Makefile yourself and ensure
@@ -36,5 +43,8 @@ do_compile () {
 do_install () {
 	# This is a guess; additional arguments may be required
         oe_runmake install DESTDIR=${D}
+	 # Installation du script d'init
+    install -d ${D}${sysconfdir}/init.d
+    install -m 0755 esme-gpio26-toggle ${D}${sysconfdir}/init.d/
 }
 
