@@ -13,9 +13,10 @@ LICENSE = "CLOSED"
 LIC_FILES_CHKSUM = ""
 
 # No information for SRC_URI yet (only an external source tree was specified)
-SRC_URI = "file:///home/user/w/src/esme-3S02-gpio-toggle"
-S = "${WORKDIR}/esme-gpio-toggle"
-
+SRC_URI = "git://github.com/JG-Lys/A3S02_TP_YOCTO_PROJECT;protocol=https;branch=main" 
+#"file:///home/user/w/src/esme-3S02-gpio-toggle"
+SRCREV = "${AUTOREV}"
+S = "${WORKDIR}/git"
 inherit pkgconfig
 DEPENDS = "libgpiod (< 2.0)"
 inherit pkgconfig update-rc.d
